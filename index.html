@@ -130,7 +130,8 @@ a{color:inherit}
 .assinatura{margin:24px 0 0;font:500 clamp(23px,3vw,28px)/1.25 var(--hand)}
 .assinatura b{display:inline-flex;align-items:center;gap:8px;font-weight:700;font-size:1.5em;color:#c8186f}
 .assinatura svg{width:40px;height:40px}
-.polaroide{width:clamp(140px,19vw,180px);margin:-70px 0 0;background:#fff;padding:9px 9px 6px;box-shadow:0 14px 30px rgba(0,0,0,.3);transform:rotate(6deg)}
+.polaroide img{width:100%;height:auto}
+.polaroide{width:clamp(150px,20vw,200px);margin:-70px clamp(-90px,-6vw,-24px) 0 0;background:#fff;padding:9px 9px 6px;box-shadow:0 14px 30px rgba(0,0,0,.3);transform:rotate(6deg)}
 .polaroide figcaption{font:700 19px/1.1 var(--hand);text-align:center;color:var(--paper-ink);padding:8px 2px 4px}
 @media(max-width:700px){.carta-grade{grid-template-columns:minmax(0,1fr)}.polaroide{margin:8px auto 0;transform:rotate(3deg)}}
 .anima .carta-texto p,.anima .assinatura{opacity:0;translate:0 14px;transition:opacity .9s ease,translate .9s ease}
@@ -665,10 +666,10 @@ function lab() {
     const vh = innerHeight;
     for (const ag of ags) {
       const r = ag.getBoundingClientRect();
-      const p = reduz ? 1 : clamp((vh * .9 - r.top) / (vh * .78 + r.height * .15));
+      const p = reduz ? 1 : clamp((vh * .85 - r.top) / (vh * .85 + r.height * .6));
       if (ag._p !== undefined && Math.abs(p - ag._p) < .002) continue;
       ag._p = p;
-      ag.style.setProperty("--s", p.toFixed(4));
+      ag.style.setProperty("--s", clamp((p - .15) / .8).toFixed(4));
       const pct = p < .72 ? p / .72 * 89 : p < .84 ? 89 : 89 + (p - .84) / .16 * 11;
       $(".pct", ag).textContent = Math.round(pct) + "%";
       $(".tubo", ag).style.setProperty("--p", pct.toFixed(1));
