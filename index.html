@@ -130,7 +130,7 @@ a{color:inherit}
 .assinatura{margin:24px 0 0;font:500 clamp(23px,3vw,28px)/1.25 var(--hand)}
 .assinatura b{display:inline-flex;align-items:center;gap:8px;font-weight:700;font-size:1.5em;color:#c8186f}
 .assinatura svg{width:40px;height:40px}
-.polaroide img{width:100%;height:auto}
+.polaroide img{display:block;width:100%!important;max-width:none;height:auto!important;aspect-ratio:640/863;object-fit:cover}
 .polaroide{width:clamp(150px,20vw,200px);margin:-70px clamp(-90px,-6vw,-24px) 0 0;background:#fff;padding:9px 9px 6px;box-shadow:0 14px 30px rgba(0,0,0,.3);transform:rotate(6deg)}
 .polaroide figcaption{font:700 19px/1.1 var(--hand);text-align:center;color:var(--paper-ink);padding:8px 2px 4px}
 @media(max-width:700px){.carta-grade{grid-template-columns:minmax(0,1fr)}.polaroide{margin:8px auto 0;transform:rotate(3deg)}}
@@ -138,7 +138,7 @@ a{color:inherit}
 .anima .carta-texto p.in,.anima .assinatura.in{opacity:1;translate:0 0}
 
 /* laboratório de trajes */
-.lab{position:relative;overflow:hidden;padding-top:clamp(70px,10vw,120px);padding-bottom:clamp(80px,10vw,130px);background:linear-gradient(180deg,transparent,rgba(20,16,32,.92) 10%,rgba(20,16,32,.92) 90%,transparent)}
+.lab{position:relative;overflow:clip;padding-top:clamp(70px,10vw,120px);padding-bottom:clamp(80px,10vw,130px);background:linear-gradient(180deg,transparent,rgba(20,16,32,.92) 10%,rgba(20,16,32,.92) 90%,transparent)}
 .lab::before{content:"";position:absolute;inset:0;pointer-events:none;background-image:linear-gradient(rgba(52,224,210,.07) 1px,transparent 1px),linear-gradient(90deg,rgba(52,224,210,.07) 1px,transparent 1px);background-size:34px 34px;-webkit-mask-image:linear-gradient(180deg,transparent,#000 14%,#000 86%,transparent);mask-image:linear-gradient(180deg,transparent,#000 14%,#000 86%,transparent)}
 .lab .miolo{position:relative}
 .lab-topo{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:24px clamp(24px,5vw,64px);align-items:end}
@@ -149,13 +149,16 @@ a{color:inherit}
 .cur{display:inline-block;width:8px;height:15px;background:var(--teal);vertical-align:-2px;animation:pisca 1s steps(1) infinite}
 @keyframes pisca{50%{opacity:0}}
 @media(max-width:860px){.lab-topo{grid-template-columns:minmax(0,1fr)}}
-.agente{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:clamp(24px,5vw,72px);align-items:center;margin-top:clamp(56px,8vw,96px)}
+.trilho{margin-top:clamp(56px,8vw,96px)}
+.trilho::after{content:"";display:block;height:110vh}
+.agente{position:sticky;top:calc(70px + env(safe-area-inset-top,0px));display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:clamp(24px,5vw,72px);align-items:center}
+.hud-pct{display:none}
 .agente.papai{grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr)}
-.agente.papai .scan{order:2}
-@media(max-width:860px){.agente,.agente.papai{grid-template-columns:minmax(0,1fr)}.agente.papai .scan{order:0}}
+.agente.papai .scan-trilho{order:2}
+@media(max-width:860px){.agente,.agente.papai{grid-template-columns:minmax(0,1fr)}.agente.papai .scan-trilho{order:0}.trilho::after{display:none}.agente{position:static}.scan-trilho::after{content:"";display:block;height:95vh}.scan{position:sticky;top:calc(70px + env(safe-area-inset-top,0px))}.hud-pct{display:flex;position:absolute;left:12px;right:12px;bottom:12px;z-index:3;margin:0;align-items:center;justify-content:space-between;gap:10px;padding:8px 12px;border-radius:10px;background:rgba(5,4,11,.78);border:1px solid rgba(52,224,210,.45);font:600 11px/1 var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--teal2)}.hud-pct b{font:900 26px/1 var(--banner);color:#fff}.ativo .hud-pct{border-color:var(--teal);box-shadow:0 0 18px rgba(52,224,210,.5)}}
 .scan{display:flex;flex-direction:column;align-items:center;perspective:1100px}
-.holo{position:relative;width:min(100%,380px);aspect-ratio:var(--ar);border-radius:16px;overflow:hidden;background:#05040b;box-shadow:0 0 0 1px rgba(52,224,210,.55),0 0 50px rgba(52,224,210,.16);animation:girar 10s ease-in-out infinite alternate}
-.papai .holo{width:min(100%,420px);box-shadow:0 0 0 1px rgba(236,51,65,.65),0 0 50px rgba(58,107,240,.2)}
+.holo{position:relative;width:min(100%,380px,calc((100svh - 200px) * var(--arn,.5)));aspect-ratio:var(--ar);border-radius:16px;overflow:hidden;background:#05040b;box-shadow:0 0 0 1px rgba(52,224,210,.55),0 0 50px rgba(52,224,210,.16);animation:girar 10s ease-in-out infinite alternate}
+.papai .holo{width:min(100%,420px,calc((100svh - 200px) * var(--arn,.5)));box-shadow:0 0 0 1px rgba(236,51,65,.65),0 0 50px rgba(58,107,240,.2)}
 @keyframes girar{from{transform:rotateY(-18deg) rotateX(3deg)}to{transform:rotateY(18deg) rotateX(-2deg)}}
 .holo img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
 .holo .cor{clip-path:inset(0 0 calc(100% - var(--s,0) * 100%) 0)}
@@ -338,7 +341,7 @@ a{color:inherit}
         <p class="assinatura">Com todo o amor do mundo,<br><b>Papai <svg aria-hidden="true"><use href="#emblema"/></svg></b></p>
       </div>
       <figure class="polaroide">
-        <img src="mini-2023-10-dupla.jpg" alt="Papai de óculos escuros com a filha pequena no colo" width="640" height="863" loading="lazy">
+        <img src="mini-2023-10-dupla.jpg" alt="Papai de óculos escuros com a filha pequena no colo" loading="lazy">
         <figcaption>minha dupla desde sempre</figcaption>
       </figure>
     </div>
@@ -354,17 +357,18 @@ a{color:inherit}
 &gt; role a tela para carregar os trajes</p>
     </div>
 
-    <article class="agente filha" style="--ar:486/1080">
-      <div class="scan">
+    <div class="trilho"><article class="agente filha" style="--ar:486/1080;--arn:.45">
+      <div class="scan-trilho"><div class="scan">
         <div class="holo">
           <img src="traje-filha-malha.webp" alt="" loading="lazy">
           <img class="cor" src="traje-filha.jpg" alt="A filha com o traje de menina-aranha branco, preto e rosa" loading="lazy">
           <img class="fraca" src="traje-filha-malha.webp" alt="" loading="lazy">
           <i class="linha-scan"></i>
+          <p class="hud-pct"><b class="pct">0%</b><span class="hud-est">Carregando</span></p>
           <i class="canto a"></i><i class="canto b"></i><i class="canto c"></i><i class="canto d"></i>
         </div>
         <div class="plataforma" aria-hidden="true"><div class="anel"><i></i></div></div>
-      </div>
+      </div></div>
       <div class="leitura">
         <p class="ag-id"><svg aria-hidden="true"><use href="#emblema"/></svg>Agente 01</p>
         <h3 class="ag-nome"><span>Menina-Aranha</span></h3>
@@ -379,19 +383,20 @@ a{color:inherit}
         <dl class="ficha"><dt>Traje</dt><dd>Branco, preto e rosa, com capuz</dd><dt>Equipamento</dt><dd>Tênis turquesa de alta aderência</dd><dt>Base</dt><dd>O colo do papai</dd></dl>
         <p class="estado"><svg aria-hidden="true"><use href="#emblema"/></svg><span>Carregando</span></p>
       </div>
-    </article>
+    </article></div>
 
-    <article class="agente papai" style="--ar:660/1262">
-      <div class="scan">
+    <div class="trilho"><article class="agente papai" style="--ar:660/1262;--arn:.523">
+      <div class="scan-trilho"><div class="scan">
         <div class="holo">
           <img src="traje-papai-malha.webp" alt="" loading="lazy">
           <img class="cor" src="traje-papai.jpg" alt="O papai com o traje clássico vermelho e azul" loading="lazy">
           <img class="fraca" src="traje-papai-malha.webp" alt="" loading="lazy">
           <i class="linha-scan"></i>
+          <p class="hud-pct"><b class="pct">0%</b><span class="hud-est">Carregando</span></p>
           <i class="canto a"></i><i class="canto b"></i><i class="canto c"></i><i class="canto d"></i>
         </div>
         <div class="plataforma" aria-hidden="true"><div class="anel"><i></i></div></div>
-      </div>
+      </div></div>
       <div class="leitura">
         <p class="ag-id"><svg aria-hidden="true"><use href="#emblema"/></svg>Agente 02</p>
         <h3 class="ag-nome"><span>Papai-Aranha</span></h3>
@@ -406,7 +411,7 @@ a{color:inherit}
         <dl class="ficha"><dt>Traje</dt><dd>Clássico, vermelho e azul</dd><dt>Acessório</dt><dd>O boné de estimação</dd><dt>Missão</dt><dd>Proteger a <span data-nome="filha">Filha</span>, sempre</dd></dl>
         <p class="estado"><svg aria-hidden="true"><use href="#emblema"/></svg><span>Carregando</span></p>
       </div>
-    </article>
+    </article></div>
   </div>
 </section>
 
@@ -665,13 +670,16 @@ function lab() {
     pendente = false;
     const vh = innerHeight;
     for (const ag of ags) {
-      const r = ag.getBoundingClientRect();
-      const p = reduz ? 1 : clamp((vh * .85 - r.top) / (vh * .85 + r.height * .6));
+      const movel = matchMedia("(max-width: 860px)").matches;
+      const trilho = movel ? $(".scan-trilho", ag) : ag.parentElement, fixo = movel ? $(".scan", ag) : ag;
+      const r = trilho.getBoundingClientRect(), topo = parseFloat(getComputedStyle(fixo).top) || 70;
+      const preso = reduz ? 1 : clamp((topo - r.top) / Math.max(1, r.height - fixo.offsetHeight));
+      const p = reduz ? 1 : clamp((preso - .2) / .66);
       if (ag._p !== undefined && Math.abs(p - ag._p) < .002) continue;
       ag._p = p;
-      ag.style.setProperty("--s", clamp((p - .15) / .8).toFixed(4));
+      ag.style.setProperty("--s", p.toFixed(4));
       const pct = p < .72 ? p / .72 * 89 : p < .84 ? 89 : 89 + (p - .84) / .16 * 11;
-      $(".pct", ag).textContent = Math.round(pct) + "%";
+      $$(".pct", ag).forEach(b => { b.textContent = Math.round(pct) + "%"; });
       $(".tubo", ag).style.setProperty("--p", pct.toFixed(1));
       $$(".stats li", ag).forEach((li, i) => {
         const f = clamp((p - .12 - i * .12) / .2), v = Number(li.dataset.v);
@@ -681,7 +689,8 @@ function lab() {
       });
       const ok = p >= .999;
       ag.classList.toggle("ativo", ok);
-      $(".estado span", ag).textContent = ok ? "Traje ativado" : p >= .72 && p < .84 ? "Calibrando 89%" : "Carregando";
+      const txt = ok ? "Traje ativado" : p >= .72 && p < .84 ? "Calibrando 89%" : "Carregando";
+      $(".estado span", ag).textContent = txt; $(".hud-est", ag).textContent = txt;
     }
   }
   addEventListener("scroll", () => { if (!pendente) { pendente = true; requestAnimationFrame(atualizar); } }, {passive: true});
