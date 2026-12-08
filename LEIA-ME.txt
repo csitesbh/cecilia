@@ -1,0 +1,9 @@
+NOSSA TEIA - versao sem pastas (boa para enviar pelo celular)
+
+1. No repositorio do GitHub, apague os arquivos antigos (ou crie um repositorio novo).
+2. Toque em Add file > Upload files e selecione TODOS os arquivos desta pasta de uma vez.
+   Nao envie o .zip: envie os arquivos ja extraidos.
+3. Commit changes. Em 1 ou 2 minutos o site atualiza.
+4. Se as fotos nao aparecerem na hora, abra o link e puxe para atualizar (cache).
+
+Fonte do banner: envie o arquivo com o nome fonte.ttf e tire o comentario do bloco @font-face no index.html.
