@@ -267,6 +267,154 @@ a{color:inherit}
 .rodape .assin{margin-bottom:8px;font:700 clamp(28px,4vw,36px)/1.1 var(--hand);color:var(--pink2)}
 .topo-link{display:inline-block;margin-top:18px;padding:12px;font:600 12px/1 var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
 
+/* abertura: papai e filha passando na teia, teia explodindo e senha */
+.voo{position:absolute;left:50%;--L:max(78vh,62vw);top:calc(56vh - var(--L));width:0;height:var(--L);transform-origin:0 0;z-index:2;pointer-events:none;transform:rotate(var(--a0));animation:voar 1.6s cubic-bezier(.45,.05,.4,1) var(--d) both}
+.voo::before{content:"";position:absolute;left:-1px;top:0;bottom:0;width:2px;background:linear-gradient(180deg,rgba(255,255,255,0),#fff 45%)}
+.voo-card{position:absolute;top:100%;left:0;width:clamp(112px,16vw,190px);translate:-50% -14px;padding:6px 6px 8px;background:#fff;border-radius:6px;box-shadow:0 0 0 3px var(--c),0 20px 44px rgba(0,0,0,.6);transform:rotate(var(--inc))}
+.voo-card img{display:block;width:100%;aspect-ratio:var(--ar);object-fit:cover;border-radius:3px}
+.voo-card b{display:block;margin-top:6px;font:900 13px/1 var(--banner);text-transform:uppercase;text-align:center;letter-spacing:.06em;color:#1a0b14}
+.v1{--d:2.6s;--a0:80deg;--a1:-80deg;--inc:5deg;--c:var(--red)}
+.v2{--d:3.2s;--a0:-80deg;--a1:80deg;--inc:-5deg;--c:var(--pink)}
+@keyframes voar{from{transform:rotate(var(--a0))}to{transform:rotate(var(--a1))}}
+.splat{position:absolute;left:50%;top:50%;width:min(130vmax,1700px);height:min(130vmax,1700px);translate:-50% -50%;z-index:3;pointer-events:none;fill:none;stroke:#fff;stroke-width:2.6;stroke-linecap:round;opacity:0;animation:splat 1.3s cubic-bezier(.2,1.3,.4,1) 4.35s both}
+.splat .nucleo{fill:#fff;stroke:none}
+@keyframes splat{0%{opacity:0;scale:.12}14%{opacity:1;scale:1.08}26%{scale:1}62%{opacity:.95}100%{opacity:0;scale:1.03}}
+.intro::after{content:"";position:absolute;inset:0;z-index:3;background:#fff;opacity:0;pointer-events:none;animation:clarao .6s ease-out 4.33s both}
+@keyframes clarao{0%{opacity:0}10%{opacity:.6}100%{opacity:0}}
+.intro>.teia{animation:tremor .45s linear 4.36s}
+@keyframes tremor{0%,100%{translate:0 0}20%{translate:-9px 5px}40%{translate:8px -6px}60%{translate:-5px 4px}80%{translate:4px -3px}}
+.intro-meio{animation-delay:4.95s}
+.intro.pulou .voo,.intro.pulou .splat,.intro.pulou::after{animation:none;opacity:0}
+.intro-nomes [data-nome]{cursor:pointer}
+.cofre{position:absolute;left:0;right:0;bottom:calc(max(5vh,22px) + env(safe-area-inset-bottom,0px));z-index:4;width:min(calc(100% - 32px),330px);margin:0 auto;padding:22px 20px 18px;border-radius:24px;background:rgba(12,10,20,.88);border:1px solid rgba(255,255,255,.14);box-shadow:0 30px 80px rgba(0,0,0,.6),0 0 0 4px rgba(255,79,163,.14);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);text-align:center;animation:sobe .5s ease both}
+.cofre:focus{outline:none}
+.cofre-tit{margin:0;font:900 21px/1.1 var(--banner);text-transform:uppercase;letter-spacing:.04em}
+.cofre-msg{margin:8px 0 0;min-height:1.4em;font:500 13px/1.4 var(--mono);color:var(--muted)}
+.pontos{display:flex;justify-content:center;gap:16px;margin:16px 0 18px}
+.pontos i{width:16px;height:16px;border-radius:50%;border:2px solid rgba(255,255,255,.55);transition:background .15s,border-color .15s,box-shadow .2s}
+.pontos i.on{background:var(--pink);border-color:var(--pink)}
+.cofre.erro .pontos{animation:treme .45s}
+.cofre.erro .pontos i{background:var(--red);border-color:var(--red)}
+.cofre.ok .pontos i{background:var(--teal);border-color:var(--teal);box-shadow:0 0 14px rgba(52,224,210,.8)}
+@keyframes treme{20%,60%{transform:translateX(-9px)}40%,80%{transform:translateX(9px)}}
+.teclado{display:grid;grid-template-columns:repeat(3,64px);justify-content:center;gap:12px 18px}
+.teclado button{width:64px;height:64px;padding:0;border-radius:50%;border:1.5px solid rgba(255,255,255,.24);background:rgba(255,255,255,.06);font:700 24px/1 var(--banner);cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:transparent;transition:background .12s,color .12s,transform .12s}
+.teclado button:active{background:var(--pink);color:#1a0b14;transform:scale(.93)}
+.teclado .apaga{display:grid;place-items:center;border-color:transparent;background:none}
+.teclado .apaga svg{width:28px;height:28px}
+@media(max-height:660px){.cofre{padding:16px 18px 14px}.pontos{margin:12px 0 14px}.teclado{grid-template-columns:repeat(3,56px);gap:8px 16px}.teclado button{width:56px;height:56px;font-size:21px}}
+@media(max-height:440px){.cofre-tit{display:none}.teclado{grid-template-columns:repeat(3,46px);gap:6px 14px}.teclado button{width:46px;height:46px;font-size:18px}}
+
+/* laboratório: traje girando no próprio eixo, em cima do círculo, com a bateria em pé */
+.scan{flex-direction:row;align-items:flex-end;justify-content:center;gap:clamp(10px,1.6vw,20px);--gw:clamp(96px,11vw,170px)}
+.holo{width:min(calc(100% - var(--gw) - 52px),380px,calc((100svh - 200px) * var(--arn,.5)))}
+.papai .holo{width:min(calc(100% - var(--gw) - 52px),420px,calc((100svh - 200px) * var(--arn,.5)))}
+.giro{display:flex;align-items:flex-end;gap:8px;flex:0 0 auto;opacity:calc(.45 + var(--s,0) * .55)}
+.giro-base{width:var(--gw);display:flex;flex-direction:column;align-items:center}
+.giro-fig{position:relative;width:82%;aspect-ratio:var(--gar);perspective:800px}
+.giro-roda{position:absolute;inset:0;transform-style:preserve-3d;animation:rodar 7s linear infinite}
+.giro-roda img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;-webkit-backface-visibility:hidden;backface-visibility:hidden;animation:holo-pisca 3.2s steps(1) infinite}
+.giro-roda .costas{transform:rotateY(180deg)}
+@keyframes holo-pisca{0%,100%{opacity:.96}47%{opacity:.7}49%{opacity:.96}83%{opacity:.82}85%{opacity:.96}}
+@keyframes rodar{to{transform:rotateY(360deg)}}
+.feixe{position:absolute;left:-12%;right:-12%;bottom:-4%;height:62%;pointer-events:none;background:linear-gradient(0deg,rgba(52,224,210,.34),transparent);clip-path:polygon(30% 100%,70% 100%,100% 0,0 0);animation:feixe 2.2s ease-in-out infinite alternate}
+.papai .feixe{background:linear-gradient(0deg,rgba(236,51,65,.32),transparent)}
+@keyframes feixe{from{opacity:.5}to{opacity:1}}
+.giro .plataforma{height:44px;margin-top:-12px}
+.giro .anel{--an:calc(var(--gw) * 1.35);width:var(--an);height:var(--an);margin:calc(var(--an) / -2) 0 0 calc(var(--an) / -2)}
+.bateria{display:flex;flex-direction:column;align-items:center;gap:7px;padding-bottom:18px}
+.bateria .pct{font:900 17px/1 var(--banner);font-variant-numeric:tabular-nums}
+.bateria span{font:600 9.5px/1 var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--teal2)}
+.bateria .tubo{position:relative;width:18px;height:clamp(120px,24vh,230px);padding:0;border:1px solid rgba(52,224,210,.6);border-radius:5px}
+.bateria .tubo::before{content:"";position:absolute;left:4px;right:4px;top:-6px;height:5px;border-radius:2px 2px 0 0;background:rgba(52,224,210,.6)}
+.bateria .tubo i{position:absolute;left:2px;right:2px;bottom:2px;width:auto;height:calc((100% - 4px) * var(--p,0) / 100);border-radius:2px;background:repeating-linear-gradient(0deg,var(--teal) 0 7px,transparent 7px 10px)}
+.papai .bateria .tubo{border-color:rgba(236,51,65,.6)}
+.papai .bateria .tubo::before{background:rgba(236,51,65,.6)}
+.papai .bateria .tubo i{background:repeating-linear-gradient(0deg,var(--red) 0 7px,transparent 7px 10px)}
+.papai .bateria span{color:#ff8a93}
+.ativo .bateria .tubo{box-shadow:0 0 18px rgba(52,224,210,.55)}
+.papai.ativo .bateria .tubo{box-shadow:0 0 18px rgba(236,51,65,.55)}
+@media(min-width:861px){.papai .giro{order:-1}}
+@media(max-width:860px){.scan{--gw:clamp(80px,25vw,130px)}.bateria .tubo{height:clamp(100px,18vh,170px)}}
+
+/* o seu universo: a teia gigante com todas as fotos */
+.universo{position:relative;overflow:clip;padding-top:clamp(70px,10vw,120px);padding-bottom:clamp(30px,5vw,60px)}
+.universo-topo{text-align:center}
+.universo h2{margin:0;font:700 clamp(48px,8vw,90px)/.95 var(--hand);color:var(--pink2)}
+.universo-topo p{margin:14px auto 0;max-width:44ch;color:var(--muted)}
+.palco{position:relative;left:50%;translate:-50% 0;width:min(calc(100vw - 12px),1060px);aspect-ratio:1;margin-top:clamp(16px,3vw,36px)}
+.rede{position:absolute;inset:0;width:100%;height:100%;overflow:visible;fill:none;stroke-linecap:round;stroke-linejoin:round}
+.rede .raio,.rede .futuro,.rede .cubo{stroke:rgba(255,255,255,.2);stroke-width:1}
+.rede .moldura{stroke:rgba(255,255,255,.32);stroke-width:1.2}
+.rede .brilho{stroke:rgba(255,79,163,.3);stroke-width:6}
+.rede .vida{stroke:var(--pink2);stroke-width:1.7}
+.anima .rede path{stroke-dasharray:1;stroke-dashoffset:1;transition:stroke-dashoffset var(--t,1.6s) cubic-bezier(.3,.6,.3,1) var(--d,0s)}
+.anima .universo.in .rede path{stroke-dashoffset:0}
+.nos{position:absolute;inset:0}
+.no{position:absolute;width:var(--tam);height:var(--tam);margin:calc(var(--tam) / -2) 0 0 calc(var(--tam) / -2);padding:0;border:0;border-radius:50%;background:none;cursor:zoom-in;-webkit-tap-highlight-color:transparent}
+.no img{width:100%;height:100%;border-radius:50%;object-fit:cover;background:#2a2036;border:2px solid #fff;box-shadow:0 0 0 2.5px var(--c),0 6px 18px rgba(0,0,0,.55);transition:transform .2s ease}
+.no:hover,.no:focus-visible{z-index:4}
+.no:hover img,.no:focus-visible img{transform:scale(1.22)}
+.no.centro img{border-width:4px;box-shadow:0 0 0 4px var(--pink),0 0 40px 8px rgba(255,79,163,.5),0 14px 40px rgba(0,0,0,.6)}
+.no.centro::before{content:"";position:absolute;inset:-14px;border-radius:50%;border:1.5px solid rgba(255,179,216,.7);animation:pulso 2.8s ease-out infinite}
+@keyframes pulso{from{transform:scale(.85);opacity:.9}to{transform:scale(1.35);opacity:0}}
+.anima .no{opacity:0;scale:.3;transition:opacity .5s ease var(--d,0s),scale .7s cubic-bezier(.3,1.6,.5,1) var(--d,0s)}
+.anima .universo.in .no{opacity:1;scale:1}
+.dica-no{position:absolute;z-index:6;margin:0;padding:8px 12px 9px;border-radius:10px;background:#fff;color:var(--paper-ink);box-shadow:0 12px 30px rgba(0,0,0,.5);pointer-events:none;white-space:nowrap;text-align:center;translate:-50% calc(-100% - 12px)}
+.dica-no.baixo{translate:-50% 12px}
+.dica-no b{display:block;font:700 21px/1.1 var(--hand)}
+.dica-no span{display:block;font:600 10.5px/1.3 var(--mono);letter-spacing:.08em;text-transform:uppercase;color:#7d7093}
+.legenda-anos{display:flex;flex-wrap:wrap;justify-content:center;gap:10px 20px;max-width:var(--max);margin:clamp(14px,3vw,28px) auto 0;padding:0;list-style:none;font:600 12px/1.2 var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+.legenda-anos li{display:inline-flex;align-items:center;gap:8px}
+.legenda-anos i{width:12px;height:12px;border-radius:50%;background:var(--c);box-shadow:0 0 10px var(--c)}
+
+/* menu com 4 links e botão de música */
+.links{overflow-x:auto;scrollbar-width:none}
+.links::-webkit-scrollbar{display:none}
+.links a{flex:none;white-space:nowrap}
+@media(max-width:400px){.links a{padding:13px 5px;font-size:11px;letter-spacing:.02em}}
+.som .nota{display:none;width:21px;height:21px;color:var(--pink)}
+.som.vazio .nota{display:block}
+.som.vazio .eq{display:none}
+.som.vazio{animation:chama 2.4s ease-in-out infinite}
+@keyframes chama{50%{box-shadow:0 0 0 6px rgba(255,79,163,.2)}}
+.trocar-musica{display:block;margin:4px auto 0;border:0;background:none;cursor:pointer;font-size:11px;color:var(--faint)}
+
+/* tela holográfica: a foto abre grande dentro da própria teia */
+.rede,.nos{transition:opacity .45s ease,filter .45s ease}
+.palco.aberto .rede,.palco.aberto .nos{opacity:.16;filter:blur(1.5px)}
+.tela{position:absolute;inset:0;z-index:8;display:grid;place-items:center}
+.tela-caixa{position:relative;padding:10px 10px 12px;border-radius:14px;background:linear-gradient(180deg,rgba(52,224,210,.16),rgba(52,224,210,.05));border:1px solid rgba(52,224,210,.8);box-shadow:0 0 0 1px rgba(52,224,210,.25),0 0 46px rgba(52,224,210,.45),inset 0 0 30px rgba(52,224,210,.18);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);animation:projeta .6s cubic-bezier(.2,.9,.25,1) both}
+@keyframes projeta{0%{opacity:0;transform:translate(var(--ox,0),var(--oy,0)) scale(.06)}50%{opacity:1}74%{transform:none;filter:brightness(1.9)}84%{filter:brightness(.8)}100%{transform:none;filter:none}}
+.tela-foto{position:relative;display:block;width:var(--tw);height:var(--th);padding:0;border:0;border-radius:8px;overflow:hidden;background:#05040b;cursor:zoom-in;touch-action:pan-y}
+.tela-foto img{width:100%;height:100%;object-fit:cover}
+.tela-foto::after{content:"";position:absolute;inset:0;pointer-events:none;background:repeating-linear-gradient(180deg,rgba(180,255,247,.08) 0 1px,transparent 1px 4px),linear-gradient(105deg,transparent 35%,rgba(255,255,255,.13) 48%,transparent 60%)}
+.tela-varre{position:absolute;left:0;right:0;top:0;height:3px;z-index:2;pointer-events:none;background:var(--teal);box-shadow:0 0 18px 4px rgba(52,224,210,.85);animation:varre 1s ease-in .25s both}
+@keyframes varre{from{top:0;opacity:1}to{top:100%;opacity:0}}
+.tela-caixa.troca .tela-foto img{animation:troca .4s steps(3)}
+.tela-caixa.troca .tela-varre{animation:varre .7s ease-in both}
+@keyframes troca{0%{opacity:.15;transform:translateX(-8px)}50%{opacity:.7;transform:translateX(6px)}100%{opacity:1;transform:none}}
+.tela-info{display:flex;align-items:baseline;justify-content:space-between;gap:12px;margin:10px 2px 0}
+.tela-info b{font:700 22px/1.1 var(--hand);color:#fff;text-align:right}
+.tela-reg{font:600 10.5px/1.3 var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--teal2);white-space:nowrap}
+.tela-bt{position:absolute;z-index:3;display:grid;place-items:center;width:44px;height:44px;padding:0;border-radius:50%;border:1.5px solid rgba(52,224,210,.75);background:rgba(6,12,18,.82);color:#fff;cursor:pointer}
+.tela-bt:hover{background:var(--teal);color:#05201c}
+.tela-bt svg{width:20px;height:20px}
+.tela-x{top:18px;right:18px}
+.tela-ant{left:18px;top:calc(10px + var(--th) / 2 - 22px)}
+.tela-prox{right:18px;top:calc(10px + var(--th) / 2 - 22px)}
+.tela-ant svg{transform:scaleX(-1)}
+
+/* versículo no fim da página */
+.versiculo{max-width:440px;margin:0 auto clamp(40px,6vw,56px)}
+.versiculo blockquote{margin:0}
+.flecha{display:block;width:min(130px,40%);height:18px;margin:0 auto 12px;color:var(--pink)}
+.versiculo blockquote p{margin:0;font:600 clamp(19px,2.3vw,23px)/1.3 var(--hand);color:var(--pink2);text-wrap:balance}
+.versiculo cite{display:block;margin-top:8px;font:600 10px/1 var(--mono);font-style:normal;letter-spacing:.14em;text-transform:uppercase;color:var(--teal)}
+.versiculo .simples{margin:10px auto 0;max-width:34ch;font:500 13.5px/1.5 var(--text);color:var(--faint)}
+.anima .versiculo{opacity:0;translate:0 18px;transition:opacity 1s ease,translate 1s ease}
+.anima .versiculo.in{opacity:1;translate:0 0}
+
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.001s!important;animation-iteration-count:1!important;transition-duration:.001s!important}html{scroll-behavior:auto}}
 </style>
 
@@ -275,6 +423,8 @@ a{color:inherit}
 <symbol id="seta" viewBox="0 0 24 24"><path d="M9 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></symbol>
 <symbol id="seta-baixo" viewBox="0 0 24 24"><path d="M5 9l7 7 7-7" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></symbol>
 <symbol id="xis" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></symbol>
+<symbol id="nota" viewBox="0 0 24 24"><path d="M9 18V6l10-2v11" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><circle cx="6.5" cy="18" r="2.6" fill="currentColor"/><circle cx="16.5" cy="15" r="2.6" fill="currentColor"/><path d="M20 2v4M18 4h4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></symbol>
+<symbol id="apagar" viewBox="0 0 24 24"><path d="M21 5H9l-6 7 6 7h12z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M12 9.5l5 5M17 9.5l-5 5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>
 </svg>
 
 <div class="ambiente" aria-hidden="true"></div>
@@ -283,17 +433,32 @@ a{color:inherit}
   <svg class="teia" id="teia-intro" aria-hidden="true"></svg>
   <div class="pendulo p1" aria-hidden="true"><img class="bolha" src="bolha-filha.jpg" alt=""></div>
   <div class="pendulo p2" aria-hidden="true"><img class="bolha" src="bolha-papai.jpg" alt=""></div>
+  <div class="voo v1" aria-hidden="true"><div class="voo-card" style="--ar:560/715"><img src="voo-papai.jpg" alt=""><b data-nome="papai">Papai</b></div></div>
+  <div class="voo v2" aria-hidden="true"><div class="voo-card" style="--ar:465/720"><img src="voo-filha.jpg" alt=""><b data-nome="filha">Filha</b></div></div>
+  <svg class="splat" id="splat" aria-hidden="true"></svg>
   <button class="pular" id="pular" type="button">Pular</button>
   <div class="intro-meio">
     <p class="intro-nomes"><span data-nome="papai">Papai</span><span class="e">&amp;</span><span data-nome="filha">Filha</span></p>
     <button class="btn" id="entrar" type="button">Entrar na teia</button>
   </div>
+  <div class="cofre" id="cofre" hidden role="group" aria-labelledby="cofre-tit" tabindex="-1">
+    <p class="cofre-tit" id="cofre-tit">Senha da teia</p>
+    <p class="cofre-msg" id="cofre-msg" aria-live="polite">Digite os 4 números secretos</p>
+    <div class="pontos" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+    <div class="teclado">
+      <button type="button" data-n="1">1</button><button type="button" data-n="2">2</button><button type="button" data-n="3">3</button>
+      <button type="button" data-n="4">4</button><button type="button" data-n="5">5</button><button type="button" data-n="6">6</button>
+      <button type="button" data-n="7">7</button><button type="button" data-n="8">8</button><button type="button" data-n="9">9</button>
+      <span></span><button type="button" data-n="0">0</button><button type="button" class="apaga" aria-label="Apagar"><svg aria-hidden="true"><use href="#apagar"/></svg></button>
+    </div>
+  </div>
 </div>
 
 <nav class="barra faixa" aria-label="Menu do site">
   <a class="marca" href="#inicio"><svg aria-hidden="true"><use href="#emblema"/></svg><span><b data-nome="papai">Papai</b> <em>&amp;</em> <b data-nome="filha">Filha</b></span></a>
-  <div class="links"><a href="#carta">Carta</a><a href="#trajes">Trajes</a><a href="#album">Álbum</a></div>
-  <button class="som" id="som" type="button" aria-pressed="false" aria-label="Música" hidden><span class="eq"><i></i><i></i><i></i><i></i></span></button>
+  <div class="links"><a href="#carta">Carta</a><a href="#trajes">Trajes</a><a href="#album">Álbum</a><a href="#universo">Aranha-Verso</a></div>
+  <button class="som vazio" id="som" type="button" aria-pressed="false" aria-label="Escolher a música no aparelho" title="Escolher a música"><span class="eq"><i></i><i></i><i></i><i></i></span><svg class="nota" aria-hidden="true"><use href="#nota"/></svg></button>
+  <input type="file" id="arquivo-musica" accept="audio/*" hidden>
 </nav>
 
 <header class="heroi faixa" id="inicio">
@@ -367,13 +532,18 @@ a{color:inherit}
           <p class="hud-pct"><b class="pct">0%</b><span class="hud-est">Carregando</span></p>
           <i class="canto a"></i><i class="canto b"></i><i class="canto c"></i><i class="canto d"></i>
         </div>
-        <div class="plataforma" aria-hidden="true"><div class="anel"><i></i></div></div>
+        <div class="giro">
+          <div class="giro-base" aria-hidden="true">
+            <div class="giro-fig" style="--gar:360/1092"><div class="giro-roda"><img class="frente" src="giro-filha.webp" alt="" decoding="async"><img class="costas" src="giro-filha-costas.webp" alt="" decoding="async"></div><i class="feixe"></i></div>
+            <div class="plataforma"><div class="anel"><i></i></div></div>
+          </div>
+          <div class="bateria"><b class="pct">0%</b><div class="tubo"><i></i></div><span>Carga</span></div>
+        </div>
       </div></div>
       <div class="leitura">
         <p class="ag-id"><svg aria-hidden="true"><use href="#emblema"/></svg>Agente 01</p>
         <h3 class="ag-nome"><span>Menina-Aranha</span></h3>
         <p class="ag-cod">Codinome: <span data-nome="filha">Filha</span></p>
-        <div class="carga"><span>Carga do traje</span><b class="pct">0%</b><div class="tubo"><i></i></div></div>
         <ul class="stats">
           <li data-v="100"><span>Sorriso que desarma vilões</span><b>0%</b><span class="medidor"><i></i></span></li>
           <li data-v="100"><span>Abraço de força máxima</span><b>0%</b><span class="medidor"><i></i></span></li>
@@ -395,13 +565,18 @@ a{color:inherit}
           <p class="hud-pct"><b class="pct">0%</b><span class="hud-est">Carregando</span></p>
           <i class="canto a"></i><i class="canto b"></i><i class="canto c"></i><i class="canto d"></i>
         </div>
-        <div class="plataforma" aria-hidden="true"><div class="anel"><i></i></div></div>
+        <div class="giro">
+          <div class="giro-base" aria-hidden="true">
+            <div class="giro-fig" style="--gar:360/840"><div class="giro-roda"><img class="frente" src="giro-papai.webp" alt="" decoding="async"><img class="costas" src="giro-papai-costas.webp" alt="" decoding="async"></div><i class="feixe"></i></div>
+            <div class="plataforma"><div class="anel"><i></i></div></div>
+          </div>
+          <div class="bateria"><b class="pct">0%</b><div class="tubo"><i></i></div><span>Carga</span></div>
+        </div>
       </div></div>
       <div class="leitura">
         <p class="ag-id"><svg aria-hidden="true"><use href="#emblema"/></svg>Agente 02</p>
         <h3 class="ag-nome"><span>Papai-Aranha</span></h3>
         <p class="ag-cod">Codinome: <span data-nome="papai">Papai</span></p>
-        <div class="carga"><span>Carga do traje</span><b class="pct">0%</b><div class="tubo"><i></i></div></div>
         <ul class="stats">
           <li data-v="100"><span>Colo infinito</span><b>0%</b><span class="medidor"><i></i></span></li>
           <li data-v="100"><span>Força para carregar a filha por horas</span><b>0%</b><span class="medidor"><i></i></span></li>
@@ -424,13 +599,45 @@ a{color:inherit}
   <div class="menu-sticky faixa"><div class="menu" id="menu" role="group" aria-label="Filtrar fotos"></div></div>
   <div class="faixa"><div class="miolo linha-tempo" id="linha-tempo"><noscript><p class="vazio">O álbum precisa de JavaScript ligado para aparecer.</p></noscript></div></div>
 </section>
+
+<section class="universo faixa" id="universo" aria-labelledby="universo-titulo">
+  <div class="miolo universo-topo">
+    <h2 id="universo-titulo">Nosso <span style="white-space:nowrap">Aranha-Verso</span></h2>
+    <p>No centro, o dia em que você chegou. Cada foto é um fio novo, e a teia vai crescendo junto com você. Toque numa foto para abrir a tela holográfica.</p>
+  </div>
+  <div class="palco" id="palco">
+    <svg class="rede" id="rede" aria-hidden="true"></svg>
+    <div class="nos" id="nos" role="group" aria-label="Todas as fotos ligadas na teia"></div>
+    <p class="dica-no" id="dica-no" hidden></p>
+    <div class="tela" id="tela" hidden>
+      <div class="tela-caixa" role="dialog" aria-labelledby="tela-leg">
+        <button class="tela-foto" type="button" aria-label="Ver em tela cheia"><img alt=""><i class="tela-varre"></i></button>
+        <p class="tela-info"><span class="tela-reg"></span><b id="tela-leg"></b></p>
+        <i class="canto a"></i><i class="canto b"></i><i class="canto c"></i><i class="canto d"></i>
+        <button class="tela-bt tela-x" type="button" aria-label="Fechar"><svg aria-hidden="true"><use href="#xis"/></svg></button>
+        <button class="tela-bt tela-ant" type="button" aria-label="Foto anterior"><svg aria-hidden="true"><use href="#seta"/></svg></button>
+        <button class="tela-bt tela-prox" type="button" aria-label="Próxima foto"><svg aria-hidden="true"><use href="#seta"/></svg></button>
+      </div>
+    </div>
+  </div>
+  <ul class="legenda-anos" id="legenda-anos" aria-label="Cor de cada ano na teia"></ul>
+</section>
 </main>
 
 <footer class="rodape faixa">
+  <div class="versiculo" id="versiculo">
+    <svg class="flecha" viewBox="0 0 240 30" aria-hidden="true"><path d="M10 15h214M206 6l18 9-18 9M10 15l14-9M10 15l14 9M20 15l14-9M20 15l14 9" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    <blockquote>
+      <p>Eis que os filhos são herança do Senhor, e o fruto do ventre o seu galardão. Como flechas na mão de um homem valente, assim são os filhos da mocidade.</p>
+      <cite>Salmos 127:3-4</cite>
+    </blockquote>
+    <p class="simples">Em palavras simples: filho é um presente de Deus. E você, <span data-nome="filha">Filha</span>, é o meu.</p>
+  </div>
   <svg class="rodape-emb" aria-hidden="true"><use href="#emblema"/></svg>
   <p class="assin">Feito pelo papai, com todo o amor do mundo.</p>
   <p>Nossa Teia · <span data-nome="papai">Papai</span> &amp; <span data-nome="filha">Filha</span></p>
   <a class="topo-link" href="#inicio">Voltar ao topo</a>
+  <button class="topo-link trocar-musica" id="trocar-musica" type="button">Escolher a música (fica salva neste aparelho)</button>
 </footer>
 
 <div class="luz" id="luz" hidden role="dialog" aria-modal="true" aria-label="Foto ampliada">
@@ -449,12 +656,23 @@ const CONFIG = {
   filha: "Filha",          // o nome dela
   musica: "tema.mp3",
   heroiAranha: "hero-aranha.jpg",
+  senha: "0702",           // 4 números pedidos depois da abertura (deixe "" para entrar sem senha)
   rostos: [[0.31, 0.6], [0.64, 0.56]],   // por onde a mancha passeia sozinha (corpos)
-  anos: {"2023": "Onde a nossa teia começou", "2024": "Fio por fio", "2025": "O ano das aventuras", "2026": "E a teia continua..."}
+  anos: {"2022": "Onde a nossa teia começou", "2023": "A teia ganhando forma", "2024": "Fio por fio", "2025": "O ano das aventuras", "2026": "E a teia continua..."}
 };
 const FILTROS = [["todas", "Todas"], ["bebe", "Bebê"], ["maiorzinha", "Maiorzinha"], ["sozinha", "Sozinha"], ["comigo", "Comigo"], ["familia", "Família"], ["aranha", "Modo aranha"]];
 /* Para adicionar foto: ponha o arquivo em foto- e em mini- com o mesmo nome e copie uma linha */
 const FOTOS = [
+  {id: "2022-02-bem-vinda", data: "2022-02-07", legenda: "Bem-vinda ao mundo", tags: ["bebe", "sozinha"], w: 640, h: 853},
+  {id: "2022-02-peito-do-papai", data: "2022-02-16", legenda: "Sonhando no peito do papai", tags: ["bebe", "comigo"], w: 640, h: 1138},
+  {id: "2022-02-olhar", data: "2022-02-19", legenda: "Olhar desconfiado", tags: ["bebe", "sozinha"], w: 640, h: 853},
+  {id: "2022-02-de-olho-no-papai", data: "2022-02-20", legenda: "De olho no papai", tags: ["bebe", "comigo"], w: 640, h: 853},
+  {id: "2022-03-ursinho", data: "2022-03-29", legenda: "Gargalhada de ursinho", tags: ["bebe", "sozinha"], w: 640, h: 853},
+  {id: "2022-05-borboletas", data: "2022-05-04", legenda: "Princesa das borboletas", tags: ["bebe", "sozinha"], w: 640, h: 801},
+  {id: "2022-06-touca", data: "2022-06-30", legenda: "Pronta pro friozinho", tags: ["bebe", "sozinha"], w: 640, h: 853},
+  {id: "2022-07-pinguim", data: "2022-07-23", legenda: "Pinguinzinho no berço", tags: ["bebe", "sozinha"], w: 640, h: 853},
+  {id: "2022-09-passeio", data: "2022-09-17", legenda: "Bora passear!", tags: ["bebe", "sozinha"], w: 640, h: 853},
+  {id: "2022-09-soneca", data: "2022-09-19", legenda: "Soneca da dupla", tags: ["bebe", "comigo"], w: 640, h: 853},
   {id: "2023-10-dupla", data: "2023-10-08", legenda: "Desde pequenininha, minha dupla", tags: ["bebe", "comigo"], w: 640, h: 863},
   {id: "2023-12-pilota", data: "2023-12-29", legenda: "Já querendo dirigir", tags: ["bebe", "sozinha"], w: 640, h: 850},
   {id: "2024-12-sofa", data: "2024-12-08", legenda: "Agarradinha no papai", tags: ["bebe", "comigo"], w: 640, h: 853},
@@ -527,15 +745,34 @@ function desenharTeias() {
   teia($("#teia-c"), {seed: "c", vb: "0 0 600 600", cx: 600, cy: 0, R: 620, raios: 7, aneis: 8, a0: Math.PI / 2, a1: Math.PI, atraso: 0});
 }
 
+function banco() { return new Promise((ok, erro) => { const r = indexedDB.open("nossa-teia", 1); r.onupgradeneeded = () => r.result.createObjectStore("arquivos"); r.onsuccess = () => ok(r.result); r.onerror = () => erro(r.error); }); }
+async function bancoLer(k) { const db = await banco(); return new Promise((ok, erro) => { const q = db.transaction("arquivos").objectStore("arquivos").get(k); q.onsuccess = () => ok(q.result); q.onerror = () => erro(q.error); }); }
+async function bancoGravar(k, v) { const db = await banco(); return new Promise((ok, erro) => { const t = db.transaction("arquivos", "readwrite"); t.objectStore("arquivos").put(v, k); t.oncomplete = () => ok(); t.onerror = () => erro(t.error); }); }
+
 function criarMusica() {
-  const bt = $("#som"), audio = new Audio();
-  audio.loop = true; audio.preload = "auto"; audio.volume = .7; audio.src = CONFIG.musica;
-  let tocavaAntes = false;
+  /* 1) tenta o arquivo do site (CONFIG.musica); 2) se não existir, usa a música escolhida neste aparelho */
+  const bt = $("#som"), entrada = $("#arquivo-musica"), audio = new Audio();
+  audio.loop = true; audio.preload = "auto"; audio.volume = .7;
+  let tem = false, url = "", tocavaAntes = false;
   const marca = on => bt.setAttribute("aria-pressed", on ? "true" : "false");
-  function tocar() { const p = audio.play(); if (p && p.then) p.then(() => { bt.hidden = false; marca(true); }).catch(() => {}); }
-  bt.addEventListener("click", () => { if (audio.paused) tocar(); else { audio.pause(); marca(false); } });
-  audio.addEventListener("error", () => { bt.hidden = true; });
-  audio.addEventListener("canplay", () => { bt.hidden = false; }, {once: true});
+  const pronto = v => { tem = v; bt.classList.toggle("vazio", !v); bt.setAttribute("aria-label", v ? "Música" : "Escolher a música no aparelho"); bt.title = v ? "Música" : "Escolher a música"; };
+  function tocar() { if (!tem) return; const p = audio.play(); if (p && p.then) p.then(() => marca(true)).catch(() => {}); }
+  function usar(blob) { if (url) URL.revokeObjectURL(url); url = URL.createObjectURL(blob); audio.src = url; pronto(true); }
+  async function guardada() { try { const r = await bancoLer("musica"); if (r && r.buf) usar(new Blob([r.buf], {type: r.tipo || "audio/mpeg"})); } catch (e) {} }
+  audio.addEventListener("loadedmetadata", () => { pronto(true); if (!url) $("#trocar-musica").hidden = true; });
+  audio.addEventListener("error", () => { if (!url) guardada(); else pronto(false); });
+  audio.addEventListener("pause", () => marca(false));
+  audio.src = CONFIG.musica;
+  const escolher = () => entrada.click();
+  entrada.addEventListener("change", async () => {
+    const f = entrada.files && entrada.files[0];
+    if (!f) return;
+    usar(f); tocar();
+    try { await bancoGravar("musica", {buf: await f.arrayBuffer(), tipo: f.type, nome: f.name}); } catch (e) {}
+    entrada.value = "";
+  });
+  bt.addEventListener("click", () => { if (!tem) { escolher(); return; } if (audio.paused) tocar(); else audio.pause(); });
+  $("#trocar-musica").addEventListener("click", escolher);
   document.addEventListener("visibilitychange", () => {
     if (document.hidden) { tocavaAntes = !audio.paused; audio.pause(); }
     else if (tocavaAntes) audio.play().catch(() => {});
@@ -544,21 +781,66 @@ function criarMusica() {
 }
 
 function intro(musica) {
-  const el = $("#intro");
-  el.hidden = false;
-  document.documentElement.classList.add("travado");
-  const entrar = $("#entrar");
-  setTimeout(() => entrar.focus({preventScroll: true}), reduz ? 0 : 2700);
-  function fechar() {
+  const el = $("#intro"), meio = $(".intro-meio", el), cofre = $("#cofre"), msg = $("#cofre-msg"), pular = $("#pular"), entrar = $("#entrar");
+  const pontos = $$(".pontos i", cofre), fundo = $$("body > nav, body > header, body > main, body > footer");
+  const senha = String(CONFIG.senha || "");
+  teia($("#splat"), {seed: "splat", vb: "0 0 1000 1000", cx: 500, cy: 500, R: 540, raios: 19, aneis: 9, a0: 0, a1: Math.PI * 2});
+  $("#splat").insertAdjacentHTML("beforeend", '<circle class="nucleo" cx="500" cy="500" r="24"/><circle class="nucleo" cx="470" cy="532" r="9"/><circle class="nucleo" cx="534" cy="468" r="7"/>');
+  let dig = "", ocupado = false;
+  const pintar = () => pontos.forEach((p, i) => p.classList.toggle("on", i < dig.length));
+  function sair() {
     if (el.classList.contains("sai")) return;
-    musica.tocar();
     el.classList.add("sai");
     document.documentElement.classList.remove("travado");
+    fundo.forEach(n => { n.inert = false; });
     setTimeout(() => { el.hidden = true; }, 950);
   }
-  entrar.addEventListener("click", fechar);
-  $("#pular").addEventListener("click", fechar);
-  addEventListener("keydown", e => { if (e.key === "Escape" && !el.hidden) fechar(); });
+  function pedirSenha() {
+    if (el.classList.contains("sai")) return;
+    if (!/^\d{4}$/.test(senha)) { musica.tocar(); sair(); return; }
+    if (!cofre.hidden) return;
+    el.classList.add("pulou");
+    meio.hidden = true; pular.hidden = true; cofre.hidden = false;
+    cofre.focus({preventScroll: true});
+  }
+  function digitar(n) {
+    if (ocupado || cofre.hidden || dig.length >= 4) return;
+    dig += n; pintar();
+    if (dig.length < 4) return;
+    ocupado = true;
+    if (dig === senha) {
+      cofre.classList.add("ok"); msg.textContent = "Acesso liberado!";
+      musica.tocar();
+      setTimeout(sair, reduz ? 150 : 700);
+    } else {
+      cofre.classList.add("erro"); msg.textContent = "Ops, senha errada. Tenta de novo!";
+      setTimeout(() => { cofre.classList.remove("erro"); dig = ""; pintar(); ocupado = false; }, 800);
+    }
+  }
+  function apagar() { if (!ocupado && dig) { dig = dig.slice(0, -1); pintar(); } }
+  entrar.addEventListener("click", pedirSenha);
+  pular.addEventListener("click", pedirSenha);
+  $(".intro-nomes", el).addEventListener("click", pedirSenha);
+  $(".teclado", cofre).addEventListener("click", e => {
+    const b = e.target.closest("button");
+    if (b) { if (b.dataset.n) digitar(b.dataset.n); else apagar(); }
+  });
+  addEventListener("keydown", e => {
+    if (el.hidden || el.classList.contains("sai")) return;
+    if (/^[0-9]$/.test(e.key)) { e.preventDefault(); pedirSenha(); digitar(e.key); }
+    else if (e.key === "Backspace") { e.preventDefault(); apagar(); }
+    else if (e.key === "Escape") pedirSenha();
+  });
+  /* o arco do balanço depende do tamanho da tela: no celular o arco é curto para os cartões ficarem visíveis */
+  const L = Math.max(innerHeight * .78, innerWidth * .62), cw = clamp(innerWidth * .16, 112, 190);
+  const amp = Math.min(80, Math.asin(Math.min(1, (innerWidth / 2 + cw / 2 + 18) / L)) * 180 / Math.PI + 4);
+  $(".v1", el).style.cssText = `--a0:${amp.toFixed(1)}deg;--a1:${(-amp).toFixed(1)}deg`;
+  $(".v2", el).style.cssText = `--a0:${(-amp).toFixed(1)}deg;--a1:${amp.toFixed(1)}deg`;
+  /* só mostra a abertura depois que tudo acima funcionou, para nunca trancar a página */
+  el.hidden = false;
+  document.documentElement.classList.add("travado");
+  fundo.forEach(n => { n.inert = true; });
+  setTimeout(() => { if (cofre.hidden && !el.classList.contains("sai")) entrar.focus({preventScroll: true}); }, reduz ? 0 : 5000);
 }
 
 function revelar() {
@@ -805,6 +1087,139 @@ function album(luz) {
   montar();
 }
 
+/* Teia gigante: o centro é a primeira foto e as outras seguem um fio em espiral, da mais antiga (perto do centro) à mais nova (na borda). */
+function tramar(W, n) {
+  const c = W / 2, D0 = Math.round(clamp(W * .16, 72, 130)), S = Math.round(clamp(W / 48, 14, 24)), Rweb = c - 4, phi0 = -Math.PI / 2;
+  const medir = d => {
+    const p = d * 1.2, g = d * 1.22, r0 = D0 / 2 + d * .8, a = p / (4 * Math.PI), th = 2 * Math.PI * Math.max(0, c - d / 2 - 6 - r0) / p;
+    return {d, p, g, r0, a, L: r0 * th + a * th * th};
+  };
+  let m = medir(Math.round(clamp(W * .09, 40, 80)));
+  while (m.L / m.g < n && m.d > 22) m = medir(m.d - 2);
+  const passo = n ? Math.min(m.L / n, m.g * 1.6) : 0;
+  const raio = th => m.r0 + m.p * th / (2 * Math.PI);
+  const thetaDe = s => (Math.sqrt(m.r0 * m.r0 + 4 * m.a * s) - m.r0) / (2 * m.a);
+  const rnd = semente("universo");
+  const off = Array.from({length: S}, (_, k) => (k + (k ? (rnd() - .5) * .25 : 0)) * 2 * Math.PI / S);
+  const thWeb = 2 * Math.PI * (Rweb - m.r0) / m.p, cruz = [];
+  for (let t = 0; 2 * Math.PI * t <= thWeb; t++) for (const o of off) { const th = o + 2 * Math.PI * t; if (th <= thWeb) cruz.push(th); }
+  const polar = (r, ang) => [c + Math.cos(ang) * r, c + Math.sin(ang) * r];
+  const ctrl = (a, b) => { const md = (a + b) / 2; return [raio(md) * (1 - .12 * (b - a)), phi0 + md]; };
+  const ths = Array.from({length: n}, (_, i) => thetaDe((i + .5) * passo));
+  const pts = ths.map(th => {
+    let k = cruz.findIndex((v, j) => j < cruz.length - 1 && th >= v && th < cruz[j + 1]);
+    if (k < 0) k = Math.max(0, cruz.length - 2);
+    const a = cruz[k], b = cruz[k + 1], t = clamp((th - a) / (b - a)), u = 1 - t;
+    const p0 = polar(raio(a), phi0 + a), p1 = polar(...ctrl(a, b)), p2 = polar(raio(b), phi0 + b);
+    return [u * u * p0[0] + 2 * u * t * p1[0] + t * t * p2[0], u * u * p0[1] + 2 * u * t * p1[1] + t * t * p2[1]];
+  });
+  let kVida = n ? cruz.findIndex(v => v >= ths[n - 1]) : 0;
+  if (kVida < 0) kVida = cruz.length - 1;
+  return {c, D0, d: m.d, Rweb, phi0, raios: off.map(o => phi0 + o), cruz, raio, ctrl, polar, pts, kVida};
+}
+
+function universo(luz) {
+  const sec = $("#universo"), palco = $("#palco"), rede = $("#rede"), nos = $("#nos"), dica = $("#dica-no"), leg = $("#legenda-anos");
+  const ordem = FOTOS.slice().sort((a, b) => a.data < b.data ? -1 : a.data > b.data ? 1 : 0);
+  if (!ordem.length) { sec.hidden = true; return; }
+  const CORES = ["#ff4fa3", "#34e0d2", "#a98bff", "#ec3341", "#3a6bf0"];
+  const anos = [...new Set(ordem.map(f => f.data.slice(0, 4)))];
+  const corAno = a => CORES[anos.indexOf(a) % CORES.length];
+  leg.innerHTML = anos.map(a => `<li style="--c:${corAno(a)}"><i></i>${esc(a)}</li>`).join("") + `<li>${ordem.length} ${ordem.length === 1 ? "memória" : "memórias"}, do centro para fora</li>`;
+  const f1 = v => v.toFixed(1);
+  let largura = 0;
+  function desenhar() {
+    const W = palco.clientWidth;
+    if (W < 200 || Math.abs(W - largura) < 2) return;
+    largura = W;
+    const n = ordem.length - 1, T = tramar(W, n), P = (r, a) => T.polar(r, a).map(f1).join(" ");
+    const linhas = [], add = (cls, d, dl, t) => linhas.push(`<path class="${cls}" d="${d}" pathLength="1" style="--d:${dl.toFixed(2)}s;--t:${t}s"/>`);
+    T.raios.forEach((a, k) => add("raio", `M${P(T.D0 / 2 + 3, a)}L${P(T.Rweb, a)}`, k * .025, 1.1));
+    [T.D0 / 2 + 8, T.D0 / 2 + 15].forEach((r, j) => add("cubo", T.raios.map((a, k) => `${k ? "L" : "M"}${P(r, a)}`).join("") + "Z", .25 + j * .1, .9));
+    add("moldura", T.raios.map((a, k) => `${k ? "L" : "M"}${P(T.Rweb, a)}`).join("") + "Z", .6, 1.4);
+    const seg = k => { const a = T.cruz[k], b = T.cruz[k + 1], [cr, ca] = T.ctrl(a, b); return `Q${P(cr, ca)} ${P(T.raio(b), T.phi0 + b)}`; };
+    let vida = `M${P(T.D0 / 2 + 2, T.phi0)}L${P(T.raio(0), T.phi0)}`, futuro = `M${P(T.raio(T.cruz[T.kVida]), T.phi0 + T.cruz[T.kVida])}`;
+    for (let k = 0; k < T.kVida; k++) vida += seg(k);
+    for (let k = T.kVida; k < T.cruz.length - 1; k++) futuro += seg(k);
+    add("brilho", vida, .45, 2.4); add("vida", vida, .45, 2.4); add("futuro", futuro, 2.6, 1.6);
+    rede.setAttribute("viewBox", `0 0 ${f1(W)} ${f1(W)}`);
+    rede.innerHTML = linhas.join("");
+    const itens = [{f: ordem[0], x: T.c, y: T.c, s: T.D0, dl: .15}].concat(ordem.slice(1).map((f, i) => ({f, x: T.pts[i][0], y: T.pts[i][1], s: T.d, dl: .45 + 2.2 * (i + 1) / n})));
+    nos.innerHTML = itens.map((it, i) => `<button type="button" class="no${i ? "" : " centro"}" data-i="${i}" style="left:${f1(it.x)}px;top:${f1(it.y)}px;--tam:${it.s}px;--c:${corAno(it.f.data.slice(0, 4))};--d:${it.dl.toFixed(2)}s" aria-label="Abrir foto: ${esc(it.f.legenda)}, ${mesAno(it.f.data)}"><img src="mini-${esc(it.f.id)}.jpg" alt="" loading="lazy" decoding="async"></button>`).join("");
+    dica.hidden = true;
+  }
+  function mostrarDica(b) {
+    const f = ordem[Number(b.dataset.i)], W = palco.clientWidth;
+    dica.innerHTML = `<b>${esc(f.legenda)}</b><span>Reg. ${regNum(f)} · ${mesAno(f.data)}</span>`;
+    dica.hidden = false;
+    const x = parseFloat(b.style.left), y = parseFloat(b.style.top), r = b.offsetWidth / 2, w = dica.offsetWidth, h = dica.offsetHeight, baixo = y - r - h - 14 < 0;
+    dica.classList.toggle("baixo", baixo);
+    dica.style.left = clamp(x, w / 2 + 4, W - w / 2 - 4) + "px";
+    dica.style.top = (baixo ? y + r : y - r) + "px";
+  }
+  const tela = $("#tela"), caixa = $(".tela-caixa", tela), tFoto = $(".tela-foto", tela), tImg = $("img", tFoto), tReg = $(".tela-reg", tela), tLeg = $("#tela-leg");
+  let ti = 0, volta = null, px = null, arrastou = false;
+  function medidas() {
+    const f = ordem[ti], W = palco.clientWidth, a = f.w / f.h, hMax = Math.min(innerHeight * .68, W * 1.12);
+    let w = Math.min(W * .84, 560), h = w / a;
+    if (h > hMax) { h = hMax; w = h * a; }
+    caixa.style.setProperty("--tw", Math.round(w) + "px");
+    caixa.style.setProperty("--th", Math.round(h) + "px");
+  }
+  function mostrarTela(i, troca) {
+    ti = (i + ordem.length) % ordem.length;
+    const f = ordem[ti];
+    medidas();
+    tImg.src = `mini-${f.id}.jpg`; tImg.alt = f.legenda;
+    const g = new Image(); g.onload = () => { if (ordem[ti] === f) tImg.src = g.src; }; g.src = `foto-${f.id}.jpg`;
+    tReg.textContent = `Reg. ${regNum(f)} · ${mesAno(f.data)}`;
+    tLeg.textContent = f.legenda;
+    if (troca) { caixa.classList.remove("troca"); void caixa.offsetWidth; caixa.classList.add("troca"); }
+  }
+  function abrirTela(b) {
+    const pr = palco.getBoundingClientRect(), br = b.getBoundingClientRect();
+    caixa.style.setProperty("--ox", Math.round(br.left + br.width / 2 - pr.left - pr.width / 2) + "px");
+    caixa.style.setProperty("--oy", Math.round(br.top + br.height / 2 - pr.top - pr.height / 2) + "px");
+    volta = b; dica.hidden = true; caixa.classList.remove("troca");
+    mostrarTela(Number(b.dataset.i), false);
+    tela.hidden = false; palco.classList.add("aberto");
+    $(".tela-x", tela).focus({preventScroll: true});
+  }
+  function fecharTela() { if (tela.hidden) return; tela.hidden = true; palco.classList.remove("aberto"); if (volta) volta.focus({preventScroll: true}); }
+  nos.addEventListener("click", e => { const b = e.target.closest(".no"); if (b) abrirTela(b); });
+  tela.addEventListener("click", e => { if (e.target === tela) fecharTela(); });
+  $(".tela-x", tela).addEventListener("click", fecharTela);
+  $(".tela-ant", tela).addEventListener("click", () => mostrarTela(ti - 1, true));
+  $(".tela-prox", tela).addEventListener("click", () => mostrarTela(ti + 1, true));
+  tFoto.addEventListener("pointerdown", e => { px = e.clientX; arrastou = false; });
+  tFoto.addEventListener("pointerup", e => { if (px === null) return; const d = e.clientX - px; px = null; if (Math.abs(d) > 45) { arrastou = true; mostrarTela(ti + (d < 0 ? 1 : -1), true); } });
+  tFoto.addEventListener("click", () => { if (arrastou) { arrastou = false; return; } luz.abrir(ordem, ti, tFoto); });
+  addEventListener("keydown", e => {
+    if (tela.hidden || !$("#luz").hidden) return;
+    if (e.key === "Escape") fecharTela();
+    else if (e.key === "ArrowLeft") mostrarTela(ti - 1, true);
+    else if (e.key === "ArrowRight") mostrarTela(ti + 1, true);
+  }, true);
+  addEventListener("resize", () => { if (!tela.hidden) medidas(); });
+  nos.addEventListener("pointerover", e => { const b = e.target.closest(".no"); if (b && e.pointerType === "mouse" && !palco.classList.contains("aberto")) mostrarDica(b); });
+  nos.addEventListener("pointerout", e => { const b = e.target.closest(".no"); if (b && !(e.relatedTarget && b.contains(e.relatedTarget))) dica.hidden = true; });
+  nos.addEventListener("focusin", e => { const b = e.target.closest(".no"); let teclado = true; try { teclado = b.matches(":focus-visible"); } catch (_) {} if (b && teclado) mostrarDica(b); });
+  nos.addEventListener("focusout", () => { dica.hidden = true; });
+  if (document.documentElement.classList.contains("anima")) {
+    const io = new IntersectionObserver(es => { if (es[0].isIntersecting) { sec.classList.add("in"); io.disconnect(); } }, {threshold: .18});
+    io.observe(palco);
+  } else sec.classList.add("in");
+  new ResizeObserver(desenhar).observe(palco);
+  desenhar();
+}
+
+function versiculo() {
+  const el = $("#versiculo");
+  if (!document.documentElement.classList.contains("anima")) return;
+  const io = new IntersectionObserver(es => { if (es[0].isIntersecting) { el.classList.add("in"); io.disconnect(); } }, {rootMargin: "0px 0px -10% 0px"});
+  io.observe(el);
+}
+
 guarda("nomes", aplicarNomes);
 guarda("teias", desenharTeias);
 const musica = guarda("música", criarMusica) || {tocar() {}};
@@ -814,7 +1229,9 @@ guarda("carta", carta);
 guarda("laboratório", lab);
 const luz = guarda("foto ampliada", criarLuz) || {abrir() {}};
 guarda("álbum", () => album(luz));
+guarda("universo", () => universo(luz));
+guarda("versículo", versiculo);
 }
 </script>
-</body>
-</html>
+
+</body></html>
