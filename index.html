@@ -336,6 +336,13 @@ a{color:inherit}
 .papai.ativo .bateria .tubo{box-shadow:0 0 18px rgba(236,51,65,.55)}
 @media(min-width:861px){.papai .giro{order:-1}}
 @media(max-width:860px){.scan{--gw:clamp(80px,25vw,130px)}.bateria .tubo{height:clamp(100px,18vh,170px)}}
+/* bateria com largura fixa: o número da carga muda ao rolar e não pode mais empurrar nem encolher o cartão */
+.scan{--sg:clamp(10px,1.6vw,20px);--bw:58px;gap:var(--sg)}
+.giro,.bateria{flex:none}
+.bateria{width:var(--bw)}
+.holo{flex-shrink:0;width:min(calc(100% - var(--gw) - var(--bw) - 8px - var(--sg)),380px,calc((100svh - 200px) * var(--arn,.5)))}
+.papai .holo{width:min(calc(100% - var(--gw) - var(--bw) - 8px - var(--sg)),420px,calc((100svh - 200px) * var(--arn,.5)))}
+@media(max-width:860px){.scan{--bw:50px}}
 
 /* o seu universo: a teia gigante com todas as fotos */
 .universo{position:relative;overflow:clip;padding-top:clamp(70px,10vw,120px);padding-bottom:clamp(30px,5vw,60px)}
